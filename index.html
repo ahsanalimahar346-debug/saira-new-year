@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Piyariii Saira ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at 20% 10%,#71345f 0,#25142f 42%,#090d20 100%);overflow-x:hidden}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.card{width:min(760px,100%);padding:34px 22px;text-align:center;border:1px solid #ffffff35;border-radius:28px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0007;position:relative;z-index:2}
+.kicker{font:600 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ffd7e7}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:18px 0;color:#fff0f6;text-shadow:0 4px 25px #ff5a9e66}
+h2{color:#ffe0ec}p{font-size:18px;line-height:1.7;color:#f8eaf1}
+.heart{font-size:42px;display:block;margin:10px}
+button{border:0;border-radius:999px;padding:14px 22px;margin:10px 5px 0;background:linear-gradient(100deg,#ff6b9d,#ffc0d6);color:#42162b;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 25px #ff6b9d55}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0}
+.photos img{width:100%;height:clamp(230px,55vw,410px);object-fit:cover;border-radius:18px;border:1px solid #ffffff55;box-shadow:0 12px 30px #0005}
+#secret{display:none;margin-top:25px;padding:22px;border-radius:18px;background:#160e25c9;border:1px solid #ffffff2b}
+.small{font:12px Arial,sans-serif;color:#e9c8d8;margin-top:24px;letter-spacing:1px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.spark{position:fixed;top:-20px;color:#ffd5e6;animation:fall linear infinite;opacity:.8;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:520px){.card{padding:28px 16px}.photos{gap:8px}.photos img{height:260px}p{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="wrap">
+ <main class="card">
+  <div class="kicker">A little surprise, made with love</div>
+  <span class="heart">❤️</span>
+  <h1>Happy New Year,<br>Piyariii Saira!</h1>
+  <p>Saalo ka calendar badalta rahe, meri ek wish hamesha same rahe:<br>
+  <strong>tumhari smile kabhi kam na ho.</strong></p>
+  <p>Thank you for making ordinary moments feel special. I hope this new year brings you peace, happiness, beautiful surprises, and every little thing your heart wishes for.</p>
+
+  <div class="photos">
+    <img src="photo1.png" alt="A special memory together">
+    <img src="photo2.jpg" alt="Another special memory together">
+  </div>
+
+  <button id="musicBtn">Play soft romantic melody ♫</button>
+  <button id="openBtn">Tap for your surprise ✨</button>
+  <section id="secret">
+   <span class="heart">💌</span>
+   <h2>For you, Saira</h2>
+   <p>Meri pyariii Saira, meri dua hai ke tumhara har din khushiyon se bhara ho. Tum hamesha muskurati raho, tumhare saare ache khwab poore hon, aur hum mil kar naye saal ki bohat si pyari yaadein banayein.</p>
+   <p><strong>You are special to me. Happy New Year, meri jaan! ❤️</strong></p>
+   <h1>Happy New Year My Love<br>I Love You Forever ❤️</h1>
+   <p>✨🎆✨</p>
+  </section>
+  <div class="small">MADE ESPECIALLY FOR SAIRA • 2027 ✨</div>
+ </main>
+</div>
+<script>
+for(let i=0;i<35;i++){let s=document.createElement('span');s.className='spark';s.textContent=['✦','♥','✧','✨'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(5+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.fontSize=(10+Math.random()*18)+'px';document.body.appendChild(s)}
+
+const secret=document.getElementById('secret');
+document.getElementById('openBtn').addEventListener('click',()=>{
+  secret.style.display='block';
+  document.getElementById('openBtn').textContent='You are my favourite ❤️';
+  launchFireworks();
+});
+let audioCtx, melodyTimer, noteIndex=0, playing=false;
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+function playNote(){
+  if(!audioCtx)return;
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=notes[noteIndex++%notes.length];
+  gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045,audioCtx.currentTime+.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+.75);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.8);
+}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('musicBtn');
+  if(!playing){
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();playNote();melodyTimer=setInterval(playNote,650);
+    playing=true;btn.textContent='Pause melody ♪';
+  }else{clearInterval(melodyTimer);playing=false;btn.textContent='Play soft romantic melody ♫';}
+});
+function launchFireworks(){
+ const c=document.getElementById('fireworks'),ctx=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;
+ const bits=[];
+ for(let burst=0;burst<8;burst++){
+  const x=Math.random()*c.width,y=Math.random()*c.height*.55+40;
+  for(let j=0;j<55;j++){const a=Math.PI*2*j/55,s=1.5+Math.random()*4;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,h:Math.random()*360});}
+ }
+ let frame=0;
+ function draw(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.025;b.life--;ctx.fillStyle=`hsla(${b.h},100%,70%,${Math.max(0,b.life/75)})`;ctx.beginPath();ctx.arc(b.x,b.y,2.3,0,Math.PI*2);ctx.fill();});frame++;if(frame<85)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);}
+ draw();
+}
+</script>
+</body>
+</html>
